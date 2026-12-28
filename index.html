@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A free local-first playlist migration workspace for Spotify, Apple Music and Yandex Music. Import metadata, compare tracks, review duplicates, and export a transfer checklist. No sign-in or uploads.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111315">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Playlist Bridge — bring your playlists across">
+<meta property="og:description" content="Import your exported tracks, compare metadata and rebuild playlists with an honest, private checklist. Free and local-first.">
+<meta property="og:url" content="https://l0s33r.github.io/playlist-bridge/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://l0s33r.github.io/playlist-bridge/">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Playlist Bridge — free playlist migration workspace</title>
+</head>
+<body>
+<a href="#workspace" class="skip-link" data-t="skip">Skip to workspace</a>
+<header class="shell masthead">
+  <a class="wordmark" href="./" aria-label="Playlist Bridge home"><span class="logo" aria-hidden="true">[≈]</span> playlist<span class="accent">.bridge</span></a>
+  <nav aria-label="Main navigation"><a href="#workspace" data-t="navWorkspace">Workspace</a><a href="#how" data-t="navHow">How it works</a><a href="https://github.com/l0s33r/playlist-bridge" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">RU</button>
+</header>
+<main id="main">
+  <section class="shell hero">
+    <div class="hero-copy">
+      <p class="kicker"><span class="pulse-dot" aria-hidden="true"></span><span data-t="heroKicker">PLAYLIST PORTABILITY / V.01</span></p>
+      <h1><span data-t="hero1">Keep the music.</span><br><span class="accent" data-t="hero2">Change the service.</span></h1>
+      <p class="hero-description" data-t="heroDesc">A quiet place to move your playlists between Spotify, Apple Music and Yandex Music. Bring your track metadata, find overlaps and rebuild with a clear checklist.</p>
+      <div class="hero-actions"><a class="button primary" href="#workspace" data-t="start">Start a transfer plan ↘</a><button id="demo" type="button" class="button ghost" data-t="demo">Try a sample</button></div>
+      <div class="privacy-line"><span data-t="free">FREE</span><span data-t="local">LOCAL FILES ONLY</span><span data-t="noAccount">NO ACCOUNT</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="artifact-top"><span>TX · 001</span><span data-t="signal">METADATA SIGNAL</span></div>
+      <pre id="signalArt" class="signal-art" aria-hidden="true"></pre>
+      <div class="artifact-bottom"><span><span class="pulse-dot" aria-hidden="true"></span> <span data-t="localCircuit">LOCAL CIRCUIT</span></span><button id="motion" class="quiet" type="button" aria-pressed="false" data-t="pause">Pause animation</button></div>
+    </div>
+  </section>
+  <section id="workspace" class="shell workspace" aria-labelledby="workspaceTitle">
+    <div class="section-head"><span class="kicker" data-t="workspaceKicker">TRANSFER WORKSPACE</span><h2 id="workspaceTitle" data-t="workspaceTitle">Build a route.</h2><p data-t="workspaceDesc">No service passwords, tokens or music files. This tool prepares metadata and links; it does not modify your streaming accounts.</p></div>
+    <noscript><p class="notice">Enable JavaScript to use the local metadata workspace. Your files never leave your browser.</p></noscript>
+    <div class="step-card routing">
+      <div class="step-label"><span>01</span><h3 data-t="route">Choose a direction</h3></div>
+      <div class="route-grid">
+        <label class="service-field"><span class="field-label" data-t="from">Source</span><select id="sourceService"><option value="spotify">Spotify</option><option value="apple">Apple Music</option><option value="yandex">Yandex Music</option><option value="other" data-t="other">Other / exported file</option></select><small id="sourceHint"></small></label>
+        <button class="swap button ghost" id="swap" type="button" data-t="swap" aria-label="Swap source and destination">⇄ Swap</button>
+        <label class="service-field"><span class="field-label" data-t="to">Destination</span><select id="targetService"><option value="apple">Apple Music</option><option value="spotify">Spotify</option><option value="yandex">Yandex Music</option></select><small id="targetHint"></small></label>
+      </div>
+      <div class="region-row" id="regionRow"><label for="region" data-t="appleRegion">Apple Music storefront</label><select id="region"><option value="us">United States</option><option value="gb">United Kingdom</option><option value="de">Germany</option><option value="fr">France</option><option value="ru">Russia</option><option value="kz">Kazakhstan</option><option value="ae">United Arab Emirates</option><option value="sg">Singapore</option><option value="jp">Japan</option><option value="ch">Switzerland</option><option value="ca">Canada</option><option value="au">Australia</option><option value="in">India</option><option value="br">Brazil</option><option value="tr">Türkiye</option><option value="fi">Finland</option><option value="pl">Poland</option><option value="ua">Ukraine</option><option value="se">Sweden</option></select><small data-t="regionHint">Only used for search links. Availability is decided by the service.</small></div>
+    </div>
+    <div class="step-card import-card">
+      <div class="step-label"><span>02</span><h3 data-t="bring">Bring your tracks</h3></div>
+      <div class="import-grid">
+        <section class="import-pane" aria-labelledby="sourceTitle">
+          <div class="pane-heading"><h4 id="sourceTitle" data-t="sourceList">Source playlist</h4><a id="sourceGuide" target="_blank" rel="noopener noreferrer" data-t="getExport">How to get an export ↗</a></div>
+          <label class="drop" id="sourceDrop" for="sourceFile"><span class="drop-icon" aria-hidden="true">↓</span><strong data-t="drop">Drop metadata or choose a file</strong><span>CSV / TSV / JSON / TXT / XML / M3U</span><small data-t="limit">Up to 8 MiB / 10,000 rows</small><input id="sourceFile" type="file" accept=".csv,.tsv,.json,.txt,.xml,.m3u,.m3u8,application/json,text/plain,text/csv,application/xml"></label>
+          <label for="sourcePaste" class="field-label" data-t="paste">Or paste track metadata</label>
+          <textarea id="sourcePaste" rows="5" data-placeholder="pastePlaceholder" placeholder="Artist — Track&#10;Artist — Track" spellcheck="false" maxlength="8388608"></textarea>
+          <div class="button-row"><button id="sourceImport" type="button" class="button primary" data-t="import">Import tracks</button><button id="sourceClear" type="button" class="button ghost" data-t="clear">Clear</button></div>
+          <div id="sourceStatus" class="notice" role="status" aria-live="polite" hidden></div>
+          <div class="select-row" id="sourceGroupRow" hidden><label for="sourceGroup" data-t="choosePlaylist">Choose playlist</label><select id="sourceGroup"></select></div>
+        </section>
+        <details class="import-pane compare-pane" id="comparePane">
+          <summary><span><strong data-t="compareList">Compare a destination export</strong><small data-t="optional">OPTIONAL · BETTER MATCHING</small></span><span class="plus" aria-hidden="true">+</span></summary>
+          <p class="compare-help" data-t="compareHelp">If you already have a destination library or track list, load it here to check ISRC and title/artist matches. Leave it empty to build a manual search checklist.</p>
+          <label class="drop" id="targetDrop" for="targetFile"><span class="drop-icon" aria-hidden="true">↓</span><strong data-t="drop">Drop metadata or choose a file</strong><span>CSV / TSV / JSON / TXT / XML / M3U</span><small data-t="limit">Up to 8 MiB / 10,000 rows</small><input id="targetFile" type="file" accept=".csv,.tsv,.json,.txt,.xml,.m3u,.m3u8,application/json,text/plain,text/csv,application/xml"></label>
+          <label for="targetPaste" class="field-label" data-t="pasteTarget">Or paste destination metadata</label>
+          <textarea id="targetPaste" rows="4" data-placeholder="pastePlaceholder" placeholder="Artist — Track&#10;Artist — Track" spellcheck="false" maxlength="8388608"></textarea>
+          <div class="button-row"><button id="targetImport" type="button" class="button secondary" data-t="compare">Load comparison</button><button id="targetClear" type="button" class="button ghost" data-t="clear">Clear</button></div>
+          <div id="targetStatus" class="notice" role="status" aria-live="polite" hidden></div>
+        </details>
+      </div>
+      <p class="fine" data-t="formatNote">Use playlist export files or manually copied artist and title pairs. No audio files or bare playlist links. For Spotify, choose Playlist JSON rather than your listening history.</p>
+    </div>
+    <div class="step-card review-card">
+      <div class="step-label"><span>03</span><h3 data-t="reviewStep">Review and rebuild</h3></div>
+      <div class="empty" id="empty"><pre aria-hidden="true">[ . . . ]──────[ ? ]──────[ . . . ]</pre><h4 data-t="emptyTitle">Your tracks will appear here.</h4><p data-t="emptyDesc">Import a playlist or try the sample to see the matching and export workflow.</p></div>
+      <div id="reviewPanel" hidden>
+        <div class="review-head"><div><p class="kicker" data-t="loaded">LOADED PLAYLIST</p><h4 id="playlistTitle"></h4></div><label class="check-control"><input id="dedup" type="checkbox" checked><span data-t="skipDuplicates">Exclude duplicates</span></label></div>
+        <div class="stats" aria-label="Playlist statistics"><div><span data-t="tracks">TRACKS</span><strong id="statTotal">0</strong></div><div><span data-t="selected">IN PLAN</span><strong id="statSelected">0</strong></div><div><span data-t="duplicates">DUPLICATES</span><strong id="statDuplicates">0</strong></div><div><span data-t="added">MARKED ADDED</span><strong id="statDone">0</strong></div></div>
+        <div class="progress-wrap"><progress id="progress" max="1" value="0"></progress><p id="progressText" class="fine" role="status"></p></div>
+        <div class="filters"><label class="search-field"><span class="sr-only" data-t="search">Search tracks</span><input type="search" id="search" data-placeholder="search" placeholder="Search tracks" maxlength="100"></label><label class="filter-field"><span class="sr-only" data-t="filter">Filter</span><select id="filter"><option value="all" data-t="all">All tracks</option><option value="pending" data-t="pending">To add</option><option value="done" data-t="done">Marked added</option><option value="matches" data-t="matches">Matches / candidates</option><option value="review" data-t="reviewOnly">Needs review</option><option value="notfound" data-t="notFoundOnly">Not in reference</option><option value="excluded" data-t="excluded">Excluded / duplicates</option></select></label></div>
+        <div class="table-label"><span># / <span data-t="sourceTrack">SOURCE TRACK</span></span><span data-t="result">DESTINATION CHECK</span><span data-t="actions">ACTION</span></div>
+        <div id="trackList" class="track-list" aria-label="Playlist tracks"></div>
+        <div class="pagination"><button id="prev" type="button" class="button ghost" data-t="previous">← Previous</button><span id="pageText" class="fine"></span><button id="next" type="button" class="button ghost" data-t="next">Next →</button></div>
+        <p class="fine" data-t="manualNote">A match is a metadata suggestion, not an availability check. Open the destination, choose the correct version, add it yourself, then mark it added here.</p>
+        <div class="export-box"><div><h4 data-t="takeList">Take the list with you.</h4><p data-t="exportDesc">Export included tracks only, or copy the tracks you have not marked added yet. Files contain metadata and search links, never audio.</p></div><div class="export-actions"><button id="copy" type="button" class="button primary" data-t="copy">Copy pending list</button><button id="csv" type="button" class="button ghost">CSV ↓</button><button id="json" type="button" class="button ghost">JSON ↓</button><button id="txt" type="button" class="button ghost">TXT ↓</button></div><p id="exportStatus" class="fine" role="status" aria-live="polite"></p><textarea id="copyFallback" class="copy-fallback" readonly hidden aria-label="Text to copy manually"></textarea></div>
+      </div>
+    </div>
+    <div class="step-card finish-card">
+      <div class="step-label"><span>04</span><h3 data-t="finish">Finish in your music service</h3></div>
+      <div class="finish-body"><p id="destinationSteps"></p><a id="officialGuide" class="button secondary" target="_blank" rel="noopener noreferrer" data-t="official">Official transfer guide ↗</a></div>
+      <p class="fine" data-t="serviceDisclaimer">Official tools may require an account, subscription or supported region. Playlist Bridge does not run those imports or promise every track exists in the destination.</p>
+    </div>
+  </section>
+  <section class="shell how" id="how" aria-labelledby="howTitle">
+    <p class="kicker" data-t="howKicker">A LITTLE TRANSPARENCY</p><h2 id="howTitle" data-t="howTitle">No magic tokens.</h2>
+    <div class="how-grid">
+      <article><span class="code-icon" aria-hidden="true">[01]</span><h3 data-t="privacyTitle">Everything stays here.</h3><p data-t="privacyDesc">The app reads files in this browser tab. No uploads, analytics, accounts or saved music data. Reloading clears the workspace. Opening a destination search sends only that search to the service you chose.</p></article>
+      <article><span class="code-icon" aria-hidden="true">[02]</span><h3 data-t="matchTitle">Know what matches.</h3><p data-t="matchDesc">ISRC is the strongest available metadata clue. Exact artist and title are only suggestions; live versions, different recordings and multiple candidates need a human check.</p></article>
+      <article><span class="code-icon" aria-hidden="true">[03]</span><h3 data-t="apiTitle">Why not one-click?</h3><p data-t="apiDesc">Official streaming APIs require app registration, user consent and service-specific access. This free static version does not ship credentials or undocumented integrations. It helps you compare and move your own metadata.</p></article>
+    </div>
+    <details class="guide-details"><summary data-t="formats">Supported file formats and export guide</summary>
+      <div class="format-grid">
+        <p><strong>Spotify</strong><br><span data-t="spotifyFormat">Download your account's Playlist JSON export, or use your own CSV with artist and track columns.</span> <a href="https://support.spotify.com/us/article/understanding-your-data/" target="_blank" rel="noopener noreferrer" data-t="docs">Official documentation ↗</a></p>
+        <p><strong>Apple Music</strong><br><span data-t="appleFormat">On Music for Mac, use File → Library → Export Playlist (XML or text). The XML parser lets you select a playlist.</span> <a href="https://support.apple.com/en-tj/guide/music/mus27cd5060f/1.6/mac/26" target="_blank" rel="noopener noreferrer" data-t="docs">Official documentation ↗</a></p>
+        <p><strong>Yandex Music</strong><br><span data-t="yandexFormat">Use your own saved metadata list or copy artist and title pairs. The public consumer playlist-write API is not integrated.</span> <a href="https://yandex.ru/support/music/ru/collection/sync-and-transfer" target="_blank" rel="noopener noreferrer" data-t="docs">Official documentation ↗</a></p>
+        <p><strong data-t="genericFormatTitle">CSV / TSV / plain text / M3U</strong><br><span data-t="genericFormat">CSV and TSV need a Title or Track Name column. Artist, Album, ISRC, Duration (ms) and URL are optional. Plain text uses one “Artist — Track” per line. Only EXTINF metadata is read from M3U.</span></p>
+      </div>
+      <p data-t="limitNote">Files must be plain UTF-8 metadata, not ZIP archives, binary audio or encrypted offline downloads. Extract the specific playlist file locally first.</p>
+    </details>
+  </section>
+</main>
+<footer class="shell footer"><span>PLAYLIST<span class="accent">.BRIDGE</span> / V.01</span><span data-t="footerCopy">Made for your own playlists. Not affiliated with any music service.</span><a href="https://github.com/l0s33r/playlist-bridge" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></footer>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

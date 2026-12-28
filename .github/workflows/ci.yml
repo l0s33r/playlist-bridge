@@ -1,0 +1,49 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playlist-bridge-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-and-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Syntax and security
+        run: |
+          node --check app.mjs
+          node --check core.mjs
+          node --check i18n.mjs
+          python tests/check_static.py
+      - name: Metadata unit tests
+        run: node --test tests/core.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install browser test tooling
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Desktop, mobile and tablet workflow
+        run: python tests/browser_smoke.py

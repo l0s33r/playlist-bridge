@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://l0s33r.github.io/playlist-bridge/sitemap.xml
