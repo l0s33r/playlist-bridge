@@ -144,5 +144,10 @@ test('fictional demo exercises duplicate, candidate and missing states',()=>{
   assert.equal(rows.length,6);
   assert.equal(rows.filter(r=>r.duplicateOf!==null).length,1);
   const states=rows.map(r=>findMatch(r.track,ref).status);
-  assert(states.includes('isrc')&&states.includes('metadata')&&states.includes('notfound'));
+  assert(states.includes('isrc')&&states.includes('metadata')&&states.includes('review')&&states.includes('notfound'));
+});
+
+test('text export uses explicitly selected destination candidates',()=>{
+ const rows=makeRows([track('Original','Band')]); rows[0].candidate={track:track('Alternate','Band')};
+ assert.equal(exportText(rows),'Band — Alternate\n');
 });

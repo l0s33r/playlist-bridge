@@ -18,10 +18,10 @@ class Check(HTMLParser):
             self.ids.add(a["id"])
         if tag=="meta" and a.get("http-equiv","").lower()=="content-security-policy":self.policy=a["content"]
         if tag=="script":
-            assert a.get("type")=="module" and a.get("src")=="./app.mjs"
+            assert a.get("type")=="module" and urlsplit(a.get("src","")).path=="./app.mjs"
             self.script=True
         if tag=="link" and a.get("rel") in {"stylesheet","icon"}:
-            assert (ROOT/a["href"]).is_file(),a
+            assert (ROOT/urlsplit(a["href"]).path).is_file(),a
         if tag=="a" and a.get("target")=="_blank":
             assert set(a.get("rel","").split())>={"noopener","noreferrer"},a
             if a.get("href"):assert urlsplit(a["href"]).scheme=="https",a

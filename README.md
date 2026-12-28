@@ -21,7 +21,7 @@ A local-first, bilingual (English / Russian) workspace for rebuilding your own p
 3. Optionally load an exported destination playlist or library to compare against that local reference.
 4. Review exact ISRC clues, title/artist matches, alternative versions and duplicates.
 5. Open a destination search, add the correct track in the service, then mark it added in Bridge.
-6. Copy pending tracks, or export included tracks to CSV, TXT or JSON. Reimport Bridge JSON to restore the route and marked-added flags.
+6. Copy pending tracks, or export included tracks to CSV, TXT or JSON (plain text uses the destination candidate when explicitly selected). Reimport Bridge JSON to restore the route and marked-added flags.
 
 The sample uses fictional artist and track names. No network request to a music service is made by the app.
 

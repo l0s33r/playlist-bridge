@@ -320,7 +320,7 @@ export function exportJSON(rows,name,source,target){
   return JSON.stringify({schema:'playlist-bridge/v1',name,source,target,tracks:rows.map(r=>({...r.track,confirmed_added:r.done,selected_candidate:r.candidate?.track||null}))},null,2)+'\n';
 }
 export function exportText(rows){
-  return rows.map(r=>[r.track.artist,r.track.title].filter(Boolean).join(' — ')).join('\n')+'\n';
+  return rows.map(r=>{const t=r.candidate?.track||r.track;return [t.artist,t.title].filter(Boolean).join(' — ');}).join('\n')+'\n';
 }
 export const DEMO_SOURCE='title,artist,album,isrc,duration_ms\nGlass Echo,Paper Satellites,Signal Room,USAAA2600001,192000\nNorth Window,Archive Current,Winter Logic,USAAA2600002,224000\nStatic Bloom,Paper Satellites,Signal Room,,181000\nNorth Window,Archive Current,Winter Logic,USAAA2600002,224000\nNight Circuit - Live,Soft Voltage,After Hours,,245000\nUnlisted Signal,Mirror Relay,Lost Lines,,205000';
-export const DEMO_TARGET='title,artist,album,isrc,duration_ms\nGlass Echo,Paper Satellites,Signal Room,USAAA2600001,192000\nNorth Window,Archive Current,Winter Logic,USAAA2600002,224000\nStatic Bloom,Paper Satellites,Signal Room,,181000\nNight Circuit,Soft Voltage,After Hours,,234000\nNight Circuit - Live,Soft Voltage,Live at the Relay,,249000';
+export const DEMO_TARGET='title,artist,album,isrc,duration_ms\nGlass Echo,Paper Satellites,Signal Room,USAAA2600001,192000\nNorth Window,Archive Current,Winter Logic,USAAA2600002,224000\nStatic Bloom,Paper Satellites,Signal Room,,181000\nNight Circuit,Soft Voltage,After Hours,,234000\nNight Circuit - Live,Soft Voltage,Live at the Relay,,249000\nNight Circuit - Live,Soft Voltage,Alternate Session,,247000';

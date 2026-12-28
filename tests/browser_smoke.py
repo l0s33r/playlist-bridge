@@ -44,6 +44,7 @@ def check_layout(browser, base, width, height):
     expect(page.locator("#statDuplicates")).to_have_text("1")
     expect(page.locator("#trackList .track-row")).to_have_count(6)
     expect(page.locator("#row-0")).to_contain_text("SAME ISRC")
+    expect(page.locator("#row-4")).to_contain_text("REVIEW CANDIDATES")
     expect(page.locator("#row-5")).to_contain_text("NOT IN REFERENCE")
     no_overflow(page)
     page.locator("#row-0 [data-action=mark]").click()
@@ -92,6 +93,8 @@ def check_layout(browser, base, width, height):
     expect(page.locator("#statDone")).to_have_text("1")
     page.locator("#targetService").select_option("yandex")
     expect(page.locator("#statDone")).to_have_text("0")
+    expect(page.locator("#nativeImport")).to_have_attribute("href","https://music.yandex.ru/import")
+    expect(page.locator("#nativeImport")).to_be_visible()
     expect(page.locator("#row-0 [data-action=open]")).to_have_attribute("href",re.compile(r"^https://music\.yandex\.ru/search\?text="))
     # Imported strings remain text; no injected elements/network.
     page.locator("#sourcePaste").fill("Fiction — <img src=x onerror=alert(1)>")

@@ -1,5 +1,5 @@
-import {MAX_BYTES,parseImport,makeRows,buildIndex,findMatch,normalize,SERVICES,searchURL,destinationURL,exportCSV,exportJSON,exportText,DEMO_SOURCE,DEMO_TARGET} from './core.mjs';
-import {en,ru,errorRu} from './i18n.mjs';
+import {MAX_BYTES,parseImport,makeRows,buildIndex,findMatch,normalize,SERVICES,searchURL,destinationURL,exportCSV,exportJSON,exportText,DEMO_SOURCE,DEMO_TARGET} from './core.mjs?v=1.0.1';
+import {en,ru,errorRu} from './i18n.mjs?v=1.0.1';
 
 const $=id=>document.getElementById(id);
 let lang=(navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en';
@@ -67,6 +67,7 @@ function updateRoute(){
   guide.hidden=!SERVICES[state.source];
   if(SERVICES[state.source])guide.href=SERVICES[state.source].export;else guide.removeAttribute('href');
   $('officialGuide').href=SERVICES[state.target].guide;
+  $('nativeImport').hidden=state.target!=='yandex';
   $('destinationSteps').textContent=tr('official'+cap(state.target));
   $('regionRow').hidden=state.target!=='apple';
   $('region').value=state.region;
@@ -183,7 +184,12 @@ $('demo').addEventListener('click',()=>{
   $('workspace').scrollIntoView({behavior:prefersReduced.matches?'auto':'smooth',block:'start'});
 });
 function recalculate(){
-  state.matches=new Map(state.rows.map(r=>[r.id,findMatch(r.track,state.targetIndex)]));
+  const memo=new Map();
+  state.matches=new Map(state.rows.map(r=>{
+    const t=r.track,key=JSON.stringify([t.title,t.artist,t.album,t.isrc,t.durationMs]);
+    if(!memo.has(key))memo.set(key,findMatch(t,state.targetIndex));
+    return [r.id,memo.get(key)];
+  }));
   renderReview();
 }
 function included(r){return !r.excluded&&!(state.dedup&&r.duplicateOf!==null);}
