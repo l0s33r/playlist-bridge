@@ -8,6 +8,18 @@ assert.deepEqual(parsePlaylistLink('https://open.spotify.com/intl-ru/playlist/'+
 assert.deepEqual(parsePlaylistLink('https://music.apple.com/us/playlist/fiction/pl.example'),{provider:'apple',storefront:'us',id:'pl.example'});
 assert.equal(parsePlaylistLink('https://music.yandex.ru/users/example/playlists/123').provider,'yandex');
 for(const x of ['https://open.spotify.com.evil/playlist/'+id,'http://open.spotify.com/playlist/'+id,'https://evil@open.spotify.com/playlist/'+id,'https://open.spotify.com:444/playlist/'+id])assert.throws(()=>parsePlaylistLink(x));});
+test('modern public Yandex links, legacy links and regional Apple links',()=>{
+ const fixtures=[
+ ['https://music.yandex.ru/playlists/c6d6c277-ba3a-dbe4-88f8-76da502fa02c?utm_source=share','https://music.yandex.ru/playlists/c6d6c277-ba3a-dbe4-88f8-76da502fa02c'],
+ ['https://music.yandex.ru/playlists/lk.71baaa42-0bf5-4183-8bb6-85de810301cb','https://music.yandex.ru/playlists/lk.71baaa42-0bf5-4183-8bb6-85de810301cb'],
+ ['https://music.yandex.ru/playlists/ar.fd6e0fdc-3ae7-47bb-9c91-8e4bd737f8f0','https://music.yandex.ru/playlists/ar.fd6e0fdc-3ae7-47bb-9c91-8e4bd737f8f0'],
+ ['https://music.yandex.kz/playlists/ps.6a098c6c-be76-4e0f-813a-8963bab7c78e','https://music.yandex.kz/playlists/ps.6a098c6c-be76-4e0f-813a-8963bab7c78e'],
+ ['https://music.yandex.ru/users/music-blog/playlists/2542?utm_source=share','https://music.yandex.ru/users/music-blog/playlists/2542']
+ ];
+ for(const [input,url] of fixtures)assert.deepEqual(parsePlaylistLink(input),{provider:'yandex',url});
+ assert.deepEqual(parsePlaylistLink('https://music.apple.com/ru/playlist/%D1%85%D0%B8%D1%82%D1%8B/pl.9ab8947a745d4f1ca98f3b533ac646a0'),{provider:'apple',storefront:'ru',id:'pl.9ab8947a745d4f1ca98f3b533ac646a0'});
+ for(const input of ['https://music.yandex.ru/playlists/not-a-uuid','https://music.yandex.ru.evil.test/playlists/c6d6c277-ba3a-dbe4-88f8-76da502fa02c','https://music.yandex.ru/playlists/c6d6c277-ba3a-dbe4-88f8-76da502fa02c/other','https://spotify.link/abc','https://music.yandex.ru/users/example/playlists'])assert.throws(()=>parsePlaylistLink(input));
+});
 test('PKCE state one shot and token endpoint only',async()=>{
 const redirect='https://example.com/';const {pending,authorization}=await createSpotifyAuth({clientId:'a'.repeat(32),playlist:{id},redirect,target:'apple'});
 const url=new URL(authorization);assert.equal(url.origin,'https://accounts.spotify.com');assert.equal(url.searchParams.get('code_challenge_method'),'S256');assert.notEqual(url.searchParams.get('code_challenge'),pending.verifier);

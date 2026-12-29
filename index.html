@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://l0s33r.github.io/playlist-bridge/">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=1.2.0">
+<link rel="stylesheet" href="./styles.css?v=1.2.1">
 <title>Playlist Bridge — free playlist migration workspace</title>
 </head>
 <body>
@@ -32,7 +32,8 @@
       <p class="hero-description" data-t="heroDesc">A quiet place to move your playlists between Spotify, Apple Music and Yandex Music. Bring your track metadata, find overlaps and rebuild with a clear checklist.</p>
       <div class="quick-card" id="quickCard">
   <label for="quickInput" class="field-label">Playlist link or track list</label>
-  <textarea id="quickInput" rows="2" placeholder="https://open.spotify.com/playlist/…" spellcheck="false" maxlength="8388608"></textarea>
+  <textarea id="quickInput" rows="2" placeholder="Spotify, Apple Music or Yandex Music playlist link" spellcheck="false" maxlength="8388608"></textarea>
+  <p class="fine" id="quickFormats">Spotify: /playlist/… · Apple Music: /us/playlist/… · Yandex Music: /playlists/UUID or /users/…/playlists/…</p>
   <div class="quick-bottom"><label class="service-field"><span id="quickTargetLabel" class="field-label">Move to</span><select id="quickTarget"><option value="apple">Apple Music</option><option value="spotify">Spotify</option><option value="yandex">Yandex Music</option></select></label><button id="quickContinue" type="button" class="button primary">Continue →</button></div>
   <p id="quickStatus" class="fine" role="status" aria-live="polite">Paste a playlist link, track list, or choose the destination to transfer directly.</p>
   <div id="quickResult" hidden class="quick-result"><p id="quickInstructions"></p><div class="button-row"><a id="quickNative" class="button primary" target="_blank" rel="noopener noreferrer">Open transfer ↗</a><a id="quickGuide" class="button ghost" target="_blank" rel="noopener noreferrer">Help ↗</a><a id="quickSource" class="button ghost" target="_blank" rel="noopener noreferrer" hidden>Open source ↗</a><button id="quickLocal" class="button ghost" type="button">Use local list</button></div></div>
@@ -63,7 +64,7 @@
       <section class="import-pane" aria-labelledby="linkTitle">
           <h4 id="linkTitle" data-t="linkTitle">Import by playlist link</h4>
           <label class="field-label" for="playlistLink" data-t="linkLabel">Full playlist URL</label>
-          <input id="playlistLink" type="url" autocomplete="off" maxlength="1024" placeholder="https://open.spotify.com/playlist/…">
+          <input id="playlistLink" type="url" autocomplete="off" maxlength="1024" placeholder="Spotify, Apple Music or Yandex Music playlist link">
           <p class="fine" data-t="linkIntro">Spotify: sign in with a registered app. Apple Music: public catalog with an authorized developer token. Yandex: open the official playlist and copy your track metadata.</p>
           <details id="linkCredentials">
             <summary data-t="linkCredentials">Provider access setup</summary>
@@ -140,6 +141,6 @@
   </section>
 </main>
 <footer class="shell footer"><span>PLAYLIST<span class="accent">.BRIDGE</span> / V.01</span><span data-t="footerCopy">Made for your own playlists. Not affiliated with any music service.</span><a href="https://github.com/l0s33r/playlist-bridge" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></footer>
-<script type="module" src="./app.mjs?v=1.2.0"></script>
+<script type="module" src="./app.mjs?v=1.2.1"></script>
 </body>
 </html>

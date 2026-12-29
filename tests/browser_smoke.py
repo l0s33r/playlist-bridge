@@ -141,6 +141,22 @@ def check_quick_start(browser, base):
     expect(page.locator("#quickNative")).to_have_attribute("href","https://music.yandex.ru/import")
     expect(page.locator("#quickSource")).to_have_attribute("href","https://open.spotify.com/playlist/1234567890123456789012")
     expect(page.locator("#linkCredentials")).not_to_have_attribute("open","")
+    # Current first-party Yandex URL shapes; no provider page or API request.
+    for url in ["https://music.yandex.ru/playlists/c6d6c277-ba3a-dbe4-88f8-76da502fa02c",
+                "https://music.yandex.ru/playlists/lk.71baaa42-0bf5-4183-8bb6-85de810301cb",
+                "https://music.yandex.kz/playlists/ps.6a098c6c-be76-4e0f-813a-8963bab7c78e",
+                "https://music.yandex.ru/users/music-blog/playlists/2542"]:
+        page.locator("#quickInput").fill(url+"?utm_source=share")
+        page.locator("#quickTarget").select_option("spotify")
+        page.locator("#quickContinue").click()
+        expect(page.locator("#quickStatus")).to_contain_text("Yandex Music")
+        expect(page.locator("#quickSource")).to_have_attribute("href",url)
+        expect(page.locator("#quickNative")).to_have_attribute("href","https://support.spotify.com/article/importing-your-playlists-to-spotify/")
+    page.locator("#quickInput").fill("https://music.apple.com/ru/playlist/sample/pl.9ab8947a745d4f1ca98f3b533ac646a0")
+    page.locator("#quickTarget").select_option("yandex")
+    page.locator("#quickContinue").click()
+    expect(page.locator("#quickStatus")).to_contain_text("Apple Music")
+    expect(page.locator("#quickNative")).to_have_attribute("href","https://music.yandex.ru/import")
     page.locator("#quickInput").fill("https://example.com/playlist/evil")
     page.locator("#quickContinue").click()
     expect(page.locator("#quickStatus")).to_contain_text("not a supported")
@@ -149,6 +165,18 @@ def check_quick_start(browser, base):
     page.locator("#quickContinue").click()
     expect(page.locator("#statTotal")).to_have_text("1")
     expect(page.locator("#row-0 h5")).to_have_text("Fictional track")
+    context.close()
+    context=browser.new_context(locale="ru-RU", viewport={"width":390,"height":844})
+    page=context.new_page()
+    page.goto(base)
+    if page.locator("#quickStatus").inner_text().startswith("Paste "):
+        page.locator("#lang").click()
+    page.locator("#quickInput").fill("https://music.yandex.ru/playlists/c6d6c277-ba3a-dbe4-88f8-76da502fa02c")
+    page.locator("#quickTarget").select_option("spotify")
+    page.locator("#quickContinue").click()
+    expect(page.locator("#quickStatus")).to_contain_text("Источник")
+    expect(page.locator("#quickSource")).to_be_visible()
+    expect(page.locator("#quickNative")).to_have_attribute("href","https://support.spotify.com/article/importing-your-playlists-to-spotify/")
     context.close()
 
 def main():

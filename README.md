@@ -33,6 +33,10 @@ A local-first, bilingual (English / Russian) workspace for rebuilding your own p
 
 The sample uses fictional artist and track names. File and sample workflows make no provider requests.
 
+## Supported links
+
+Spotify (`/playlist/…`), Apple Music (regional `/us/playlist/…`) and Yandex Music: current `/playlists/<UUID>` (including `lk.`, `ar.`, `ps.`) and legacy `/users/<login>/playlists/<number>`, on music.yandex.ru, music.yandex.com and music.yandex.kz. Open shortened links in your browser first; no third-party redirect service. Recognizing a link is not downloading tracks or accessing a private playlist.
+
 ## Import by link
 
 **Spotify**: copy the full URL from Share → Copy link to playlist. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), register the exact redirect URI shown by Bridge, enter the public Client ID (not a client secret), then click Import from link and approve read-only scopes on Spotify itself. Personal apps are limited to authorized users and require their owner to have Premium; Spotify-owned playlists may be inaccessible. Public general-purpose access requires provider approval. OAuth codes are exchanged directly with Spotify; no refresh or access token is persisted. The static hosting server can receive the short-lived callback code as part of the URL; PKCE protects exchange and the app removes it from browser history immediately.
