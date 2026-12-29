@@ -14,3 +14,10 @@ select,input[type=search],textarea{width:100%;background:#121618;color:var(--ink
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .finish-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:flex-start;max-width:360px}.finish-actions .button{flex:0 1 auto}@media(max-width:700px){.finish-actions{justify-content:flex-start;max-width:none}}
+
+/* Link importer: align credential controls with the existing workspace. */
+#playlistLink,#clientId,#appleToken{width:100%;background:#121618;color:var(--ink);border:1px solid #485150;border-radius:3px;padding:12px 13px;font-size:14px;line-height:1.4;margin:6px 0 12px}
+#linkCredentials{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:3px}
+#linkCredentials summary{cursor:pointer;color:var(--accent);margin-bottom:12px}
+#redirectUri{overflow-wrap:anywhere;word-break:break-word}
+#linkTitle{margin-bottom:12px}

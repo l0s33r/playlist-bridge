@@ -48,8 +48,9 @@ export async function spotifyTracks(id,token,fetcher=fetch){
   const root='https://api.spotify.com/v1/playlists/'+id;
   const options={headers:{Authorization:'Bearer '+token}};
   const meta=await request(root+'?fields=name',options,fetcher);
-  let offset=0,items=[];
+  let offset=0,items=[],pages=0;
   while(offset<10000){
+    if(++pages>250)throw Error('Playlist pagination exceeded the request limit.');
     const page=await request(root+'/items?limit=50&offset='+offset,options,fetcher);
     if(!Array.isArray(page.items))throw Error('Unexpected Spotify playlist response.');
     if(!page.items.length&&page.next)throw Error('Spotify pagination did not advance.');

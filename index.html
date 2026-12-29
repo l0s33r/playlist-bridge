@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://l0s33r.github.io/playlist-bridge/">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./styles.css?v=1.0.1">
+<link rel="stylesheet" href="./styles.css?v=1.1.0">
 <title>Playlist Bridge — free playlist migration workspace</title>
 </head>
 <body>
@@ -31,7 +31,7 @@
       <h1><span data-t="hero1">Keep the music.</span><br><span class="accent" data-t="hero2">Change the service.</span></h1>
       <p class="hero-description" data-t="heroDesc">A quiet place to move your playlists between Spotify, Apple Music and Yandex Music. Bring your track metadata, find overlaps and rebuild with a clear checklist.</p>
       <div class="hero-actions"><a class="button primary" href="#workspace" data-t="start">Start a transfer plan ↘</a><button id="demo" type="button" class="button ghost" data-t="demo">Try a sample</button></div>
-      <div class="privacy-line"><span data-t="free">FREE</span><span data-t="local">LOCAL FILES ONLY</span><span data-t="noAccount">NO ACCOUNT</span></div>
+      <div class="privacy-line"><span data-t="free">FREE</span><span data-t="local">LOCAL FIRST</span><span data-t="noAccount">OPTIONAL SIGN-IN</span></div>
     </div>
     <div class="hero-art">
       <div class="artifact-top"><span>TX · 001</span><span data-t="signal">METADATA SIGNAL</span></div>
@@ -40,7 +40,7 @@
     </div>
   </section>
   <section id="workspace" class="shell workspace" aria-labelledby="workspaceTitle">
-    <div class="section-head"><span class="kicker" data-t="workspaceKicker">TRANSFER WORKSPACE</span><h2 id="workspaceTitle" data-t="workspaceTitle">Build a route.</h2><p data-t="workspaceDesc">No service passwords, tokens or music files. This tool prepares metadata and links; it does not modify your streaming accounts.</p></div>
+    <div class="section-head"><span class="kicker" data-t="workspaceKicker">TRANSFER WORKSPACE</span><h2 id="workspaceTitle" data-t="workspaceTitle">Build a route.</h2><p data-t="workspaceDesc">Import by link or file. No service passwords or music files. Requests go directly to the chosen provider; the app does not modify your accounts.</p></div>
     <noscript><p class="notice">Enable JavaScript to use the local metadata workspace. Your files never leave your browser.</p></noscript>
     <div class="step-card routing">
       <div class="step-label"><span>01</span><h3 data-t="route">Choose a direction</h3></div>
@@ -91,7 +91,7 @@
           <div id="targetStatus" class="notice" role="status" aria-live="polite" hidden></div>
         </details>
       </div>
-      <p class="fine" data-t="formatNote">Use playlist export files or manually copied artist and title pairs. No audio files or bare playlist links. For Spotify, choose Playlist JSON rather than your listening history.</p>
+      <p class="fine" data-t="formatNote">Import links above, or use metadata files and artist — title pairs below.</p>
     </div>
     <div class="step-card review-card">
       <div class="step-label"><span>03</span><h3 data-t="reviewStep">Review and rebuild</h3></div>

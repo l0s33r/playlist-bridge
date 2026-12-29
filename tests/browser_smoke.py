@@ -115,7 +115,7 @@ def check_link_import(browser, base):
     context=browser.new_context(locale="en-US")
     page=context.new_page()
     # Synthetic Apple API fixture through the actual app entrypoint.
-    page.route("https://api.music.apple.com/**", lambda route: route.fulfill(json={"data":[{"attributes":{"name":"Example playlist"},"relationships":{"tracks":{"data":[{"type":"songs","attributes":{"name":"Mock song","artistName":"Mock artist"}}]}}}]}))
+    page.route("https://api.music.apple.com/**", lambda route: route.fulfill(headers={"Access-Control-Allow-Origin":"*", "Access-Control-Allow-Headers":"Authorization", "Access-Control-Allow-Methods":"GET, OPTIONS"}, json={"data":[{"attributes":{"name":"Example playlist"},"relationships":{"tracks":{"data":[{"type":"songs","attributes":{"name":"Mock song","artistName":"Mock artist"}}]}}}]}))
     page.goto(base)
     page.locator("#playlistLink").fill("https://music.apple.com/us/playlist/example/pl.example")
     page.locator("#loadLink").click()
