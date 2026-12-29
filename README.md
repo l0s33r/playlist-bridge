@@ -4,26 +4,38 @@
 
 # Playlist Bridge
 
+[Русский README](README.ru.md)
+
 **[Open the free workspace →](https://l0s33r.github.io/playlist-bridge/)**
 
 [![Checks](https://github.com/l0s33r/playlist-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/l0s33r/playlist-bridge/actions/workflows/ci.yml)
 ![Runtime](https://img.shields.io/badge/runtime-vanilla%20JS-728e85)
-![Privacy](https://img.shields.io/badge/data-local%20only-728e85)
+![Privacy](https://img.shields.io/badge/data-local%20first-728e85)
 
 A local-first, bilingual (English / Russian) workspace for rebuilding your own playlists between Spotify, Apple Music and Yandex Music. It accepts music **metadata**, compares an optional destination reference, and produces a clear manual migration checklist.
 
-**This is not an account-connected transfer service.** It neither streams/downloads audio nor modifies your streaming accounts. It offers prepared search links, human-confirmed checklist statuses and links to the destination service's official import instructions.
+**This is a playlist metadata importer and manual transfer workspace, not a one-click account migration service.** Spotify link import is available through your own registered app; Apple Music catalog link import requires an authorized developer JWT. It never streams/downloads audio or modifies streaming accounts. It offers prepared search links, human-confirmed checklist statuses and links to the destination service's official import instructions.
 
 ## Workflow
 
 1. Choose source and destination.
-2. Drop or paste an exported metadata list. Pick a playlist when the export contains multiple lists.
+2. Paste a playlist link or drop/paste an exported metadata list. Pick a playlist when the export contains multiple lists.
 3. Optionally load an exported destination playlist or library to compare against that local reference.
 4. Review exact ISRC clues, title/artist matches, alternative versions and duplicates.
 5. Open a destination search, add the correct track in the service, then mark it added in Bridge.
 6. Copy pending tracks, or export included tracks to CSV, TXT or JSON (plain text uses the destination candidate when explicitly selected). Reimport Bridge JSON to restore the route and marked-added flags.
 
-The sample uses fictional artist and track names. No network request to a music service is made by the app.
+The sample uses fictional artist and track names. File and sample workflows make no provider requests.
+
+## Import by link
+
+**Spotify**: copy the full URL from Share → Copy link to playlist. Create an app in the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), register the exact redirect URI shown by Bridge, enter the public Client ID (not a client secret), then click Import from link and approve read-only scopes on Spotify itself. Personal apps are limited to authorized users and require their owner to have Premium; Spotify-owned playlists may be inaccessible. Public general-purpose access requires provider approval. OAuth codes are exchanged directly with Spotify; no refresh or access token is persisted. The static hosting server can receive the short-lived callback code as part of the URL; PKCE protects exchange and the app removes it from browser history immediately.
+
+**Apple Music**: copy a full catalog playlist link and supply an authorized developer JWT from your [MusicKit](https://developer.apple.com/musickit/) setup (never an account password, private signing key or personal session token). The token must permit the site origin. The browser requests public catalog metadata directly; private library playlists are not supported. A registered developer account may have costs.
+
+**Yandex Music**: copy the full playlist link. Bridge validates it and opens it on request; copy the artist/title list or use the [official import flow](https://yandex.ru/support/music/ru/collection/sync-and-transfer). There is no documented public consumer Music API available to Bridge, so it does not pretend to import the link automatically. Short links can be opened manually first, then copy the full address.
+
+No provider account password, cookie, audio or private signing key is accepted. Optional official provider calls are restricted by CSP to Spotify and Apple API origins. No project server or analytics.
 
 ## Supported inputs
 
@@ -79,7 +91,7 @@ The official routes are separate services; any supported sources, authorization 
     local review UI → CSV / JSON / TXT + destination links
 
 - Vanilla ES modules; zero runtime dependencies, no analytics, no persistent browser storage.
-- CSP denies all network connections, framing, workers, forms and third-party scripts; imported strings are rendered with textContent, never HTML.
+- CSP restricts network connections to the official Spotify and Apple API hosts; denies framing, workers, forms and third-party scripts; imported strings are rendered with textContent, never HTML.
 - Imported track URLs are reduced to recognized HTTPS track URLs. Destination searches are encoded and only opened by the user. CSV export neutralizes formula-leading cells; JSON preserves metadata.
 - XML DTD/entity declarations are rejected except the standard Apple plist declaration, which is stripped before parsing. No external entities or network calls.
 - A user-selected file stays in tab memory. Reload clears the workspace. Explicit local downloads and clipboard exports stay under the user's control; treat them as potentially private.
@@ -96,7 +108,7 @@ Open http://localhost:8080 (ES modules require HTTP(S), not a file URL).
 
 Run the dependency-free logic and static checks with Node.js 22+:
 
-    node --test tests/core.test.mjs
+    node --test tests/*.test.mjs
     node --check app.mjs
     node --check i18n.mjs
     python3 tests/check_static.py
@@ -107,11 +119,11 @@ The browser test suite uses Playwright only as a development dependency:
     python3 -m playwright install chromium
     python3 tests/browser_smoke.py
 
-GitHub Pages serves the root directory directly. No build pipeline, app secrets, proxy, API keys or backend are needed.
+GitHub Pages serves the root directory directly. File import needs no credentials; optional link imports require provider-access setup above. No project server, embedded private key or proxy is needed.
 
 ## Limits
 
-This tool is intentionally metadata-only. It does not claim direct migration, a complete destination catalog search, perfect matching, DRM access or playback. Service names are used descriptively; this project is not affiliated with Spotify, Apple or Yandex.
+This tool is intentionally metadata-only. It does not claim direct destination-account migration, a complete destination catalog search, perfect matching, DRM access or playback. Service names are used descriptively; this project is not affiliated with Spotify, Apple or Yandex.
 
 ---
 

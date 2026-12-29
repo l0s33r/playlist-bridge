@@ -30,9 +30,10 @@ jobs:
           node --check app.mjs
           node --check core.mjs
           node --check i18n.mjs
+          node --check provider.mjs
           python tests/check_static.py
       - name: Metadata unit tests
-        run: node --test tests/core.test.mjs
+        run: node --test tests/*.test.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://accounts.spotify.com https://api.spotify.com https://api.music.apple.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A free local-first playlist migration workspace for Spotify, Apple Music and Yandex Music. Import metadata, compare tracks, review duplicates, and export a transfer checklist. No sign-in or uploads.">
+<meta name="description" content="A free local-first playlist migration workspace for Spotify, Apple Music and Yandex Music. Import metadata, compare tracks, review duplicates, and export a transfer checklist. Optional official playlist-link import; no project server.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111315">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <main id="main">
   <section class="shell hero">
     <div class="hero-copy">
-      <p class="kicker"><span class="pulse-dot" aria-hidden="true"></span><span data-t="heroKicker">PLAYLIST PORTABILITY / V.01</span></p>
+      <p class="kicker"><span class="pulse-dot" aria-hidden="true"></span><span data-t="heroKicker">PLAYLIST PORTABILITY / V.02</span></p>
       <h1><span data-t="hero1">Keep the music.</span><br><span class="accent" data-t="hero2">Change the service.</span></h1>
       <p class="hero-description" data-t="heroDesc">A quiet place to move your playlists between Spotify, Apple Music and Yandex Music. Bring your track metadata, find overlaps and rebuild with a clear checklist.</p>
       <div class="hero-actions"><a class="button primary" href="#workspace" data-t="start">Start a transfer plan ↘</a><button id="demo" type="button" class="button ghost" data-t="demo">Try a sample</button></div>
@@ -53,6 +53,24 @@
     </div>
     <div class="step-card import-card">
       <div class="step-label"><span>02</span><h3 data-t="bring">Bring your tracks</h3></div>
+      <section class="import-pane" aria-labelledby="linkTitle">
+          <h4 id="linkTitle" data-t="linkTitle">Import by playlist link</h4>
+          <label class="field-label" for="playlistLink" data-t="linkLabel">Full playlist URL</label>
+          <input id="playlistLink" type="url" autocomplete="off" maxlength="1024" placeholder="https://open.spotify.com/playlist/…">
+          <p class="fine" data-t="linkIntro">Spotify: sign in with a registered app. Apple Music: public catalog with an authorized developer token. Yandex: open the official playlist and copy your track metadata.</p>
+          <details id="linkCredentials">
+            <summary data-t="linkCredentials">Provider access setup</summary>
+            <label for="clientId" class="field-label" data-t="clientLabel">Spotify application Client ID (public)</label>
+            <input id="clientId" type="text" maxlength="32" autocomplete="off" spellcheck="false">
+            <p class="fine"><a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer" data-t="spotifySetup">Create your registered app ↗</a> <span data-t="redirectLabel">Register this exact redirect URI:</span> <code id="redirectUri"></code></p>
+            <label for="appleToken" class="field-label" data-t="appleTokenLabel">Apple Music developer JWT (optional, never an account password)</label>
+            <input id="appleToken" type="password" autocomplete="off" maxlength="4096">
+            <p class="fine"><a href="https://developer.apple.com/musickit/" target="_blank" rel="noopener noreferrer" data-t="appleSetup">Official developer setup ↗</a></p>
+          </details>
+          <div class="button-row"><button id="loadLink" class="button primary" type="button" data-t="loadLink">Import from link</button><a id="yandexLink" class="button ghost" target="_blank" rel="noopener noreferrer" hidden data-t="openYandex">Open playlist ↗</a></div>
+          <p id="linkStatus" class="notice" role="status" aria-live="polite" hidden></p>
+          <p class="fine" data-t="linkPrivacy">Requests go directly to the official provider. Access tokens stay in memory; only the one-time Spotify login challenge is kept in this tab until the callback. No passwords, cookies, or private keys are collected.</p>
+        </section>
       <div class="import-grid">
         <section class="import-pane" aria-labelledby="sourceTitle">
           <div class="pane-heading"><h4 id="sourceTitle" data-t="sourceList">Source playlist</h4><a id="sourceGuide" target="_blank" rel="noopener noreferrer" data-t="getExport">How to get an export ↗</a></div>
@@ -115,6 +133,6 @@
   </section>
 </main>
 <footer class="shell footer"><span>PLAYLIST<span class="accent">.BRIDGE</span> / V.01</span><span data-t="footerCopy">Made for your own playlists. Not affiliated with any music service.</span><a href="https://github.com/l0s33r/playlist-bridge" target="_blank" rel="noopener noreferrer">SOURCE ↗</a></footer>
-<script type="module" src="./app.mjs?v=1.0.1"></script>
+<script type="module" src="./app.mjs?v=1.1.0"></script>
 </body>
 </html>

@@ -111,6 +111,26 @@ def check_layout(browser, base, width, height):
     context.close()
     print(f"Browser flow passed at {width}×{height}")
 
+def check_link_import(browser, base):
+    context=browser.new_context(locale="en-US")
+    page=context.new_page()
+    # Synthetic Apple API fixture through the actual app entrypoint.
+    page.route("https://api.music.apple.com/**", lambda route: route.fulfill(json={"data":[{"attributes":{"name":"Example playlist"},"relationships":{"tracks":{"data":[{"type":"songs","attributes":{"name":"Mock song","artistName":"Mock artist"}}]}}}]}))
+    page.goto(base)
+    page.locator("#playlistLink").fill("https://music.apple.com/us/playlist/example/pl.example")
+    page.locator("#loadLink").click()
+    expect(page.locator("#linkStatus")).to_contain_text("developer token")
+    page.locator("#appleToken").fill("a.b.c")
+    page.locator("#loadLink").click()
+    expect(page.locator("#playlistTitle")).to_have_text("Example playlist")
+    expect(page.locator("#row-0 h5")).to_have_text("Mock song")
+    expect(page.locator("#appleToken")).to_have_value("")
+    page.locator("#playlistLink").fill("https://music.yandex.ru/users/example/playlists/123")
+    page.locator("#loadLink").click()
+    expect(page.locator("#yandexLink")).to_be_visible()
+    expect(page.locator("#yandexLink")).to_have_attribute("href","https://music.yandex.ru/users/example/playlists/123")
+    context.close()
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -121,6 +141,7 @@ def main():
             browser=p.chromium.launch()
             for width,height in [(1366, 900), (390, 844), (768, 900)]:
                 check_layout(browser, base, width, height)
+            check_link_import(browser, base)
             browser.close()
     finally:
         server.shutdown()

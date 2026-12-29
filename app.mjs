@@ -1,3 +1,4 @@
+import {parsePlaylistLink,createSpotifyAuth,savePending,takePending,exchangeSpotify,spotifyTracks,appleTracks} from './provider.mjs?v=1.1.0';
 import {MAX_BYTES,parseImport,makeRows,buildIndex,findMatch,normalize,SERVICES,searchURL,destinationURL,exportCSV,exportJSON,exportText,DEMO_SOURCE,DEMO_TARGET} from './core.mjs?v=1.0.1';
 import {en,ru,errorRu} from './i18n.mjs?v=1.0.1';
 
@@ -381,3 +382,49 @@ if('IntersectionObserver' in window){
   new IntersectionObserver(entries=>{artVisible=entries.some(e=>e.isIntersecting);syncMotion();}).observe($('signalArt'));
 }
 drawSignal(frameIndex);applyTranslation();syncMotion();
+
+const redirectURI=location.origin+location.pathname;
+$('redirectUri').textContent=redirectURI;
+function linkMessage(message){$('linkStatus').textContent=message;$('linkStatus').hidden=false;}
+function loadProviderResult(provider,result,target=state.target,region=state.region){
+  ++fileSequence.source;
+  if(provider===target)target=provider==='spotify'?'apple':'spotify';
+  clearTarget(false);setDirections(provider,target);
+  state.region=region;$('region').value=region;
+  if(importData('source',JSON.stringify(result),provider+'.json'))linkMessage(tr('linkComplete'));
+  else linkMessage(tr('linkFailed'));
+}
+$('loadLink').addEventListener('click',async()=>{
+  $('yandexLink').hidden=true;
+  $('loadLink').disabled=true;
+  try{
+    const parsed=parsePlaylistLink($('playlistLink').value);
+    if(parsed.provider==='yandex'){
+      $('yandexLink').href=parsed.url;$('yandexLink').hidden=false;linkMessage(tr('yandexManual'));return;
+    }
+    if(parsed.provider==='spotify'){
+      if(!$('clientId').value.trim()){$('linkCredentials').open=true;linkMessage(tr('clientNeeded'));return;}
+      const {pending,authorization}=await createSpotifyAuth({clientId:$('clientId').value.trim(),playlist:parsed,redirect:redirectURI,target:state.target,region:state.region,language:lang});
+      savePending(pending);location.assign(authorization);return;
+    }
+    const token=$('appleToken').value.trim();
+    if(!token){$('linkCredentials').open=true;linkMessage(tr('appleNeeded'));return;}
+    $('appleToken').value='';linkMessage(tr('linkBusy'));
+    loadProviderResult('apple',await appleTracks(parsed,token));
+  }catch(e){linkMessage(tr('linkFailed')+' '+String(e?.message??e));}
+  finally{$('loadLink').disabled=false;}
+});
+void (async()=>{
+  const query=new URLSearchParams(location.search);
+  if(!query.has('code')&&!query.has('error'))return;
+  history.replaceState(null,'',location.pathname+location.hash);
+  try{
+    const p=takePending(query,redirectURI);
+    if(['en','ru'].includes(p.language)){lang=p.language;applyTranslation();}
+    linkMessage(tr('linkBusy'));$('loadLink').disabled=true;
+    const token=await exchangeSpotify(p,query.get('code'));
+    loadProviderResult('spotify',await spotifyTracks(p.id,token),p.target,p.region);
+    $('workspace').scrollIntoView();
+  }catch(e){linkMessage(tr('linkFailed')+' '+String(e?.message??e));}
+  finally{$('loadLink').disabled=false;}
+})();

@@ -27,13 +27,17 @@ class Check(HTMLParser):
             if a.get("href"):assert urlsplit(a["href"]).scheme=="https",a
 p=Check();p.feed(html)
 assert p.script
-for directive in ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src 'none'","object-src 'none'","base-uri 'none'","form-action 'none'","frame-src 'none'","worker-src 'none'"]:
+for directive in ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src https://accounts.spotify.com https://api.spotify.com https://api.music.apple.com","object-src 'none'","base-uri 'none'","form-action 'none'","frame-src 'none'","worker-src 'none'"]:
     assert directive in p.policy,directive
 uses=set(re.findall(r"\$\('([^']+)'\)",app))
 assert uses<=p.ids,uses-p.ids
 for file in [app,core]:
     assert not re.search(r"\.innerHTML\s*=|\b(?:eval|Function)\s*\(|document\.write\s*\(|\bfetch\s*\(|\bXMLHttpRequest\b|localStorage\.|sessionStorage\.",file)
-for file in ["index.html","styles.css","app.mjs","core.mjs","i18n.mjs","icon.svg","sitemap.xml",".nojekyll"]:
+for file in ["index.html","styles.css","app.mjs","core.mjs","i18n.mjs","provider.mjs","icon.svg","sitemap.xml",".nojekyll"]:
     assert (ROOT/file).is_file(),file
 assert "https://l0s33r.github.io/playlist-bridge/" in html and "https://l0s33r.github.io/playlist-bridge/" in (ROOT/"sitemap.xml").read_text()
 print("Static security, wiring and local assets passed.")
+
+provider=(ROOT/"provider.mjs").read_text()
+assert "credentials:'omit'" in provider and "redirect:'error'" in provider
+assert not re.search(r"localStorage\.|\.innerHTML\s*=",provider)
