@@ -21,3 +21,15 @@ select,input[type=search],textarea{width:100%;background:#121618;color:var(--ink
 #linkCredentials summary{cursor:pointer;color:var(--accent);margin-bottom:12px}
 #redirectUri{overflow-wrap:anywhere;word-break:break-word}
 #linkTitle{margin-bottom:12px}
+
+/* A single upfront form. Existing workspace remains a secondary tool. */
+.quick-card{border:1px solid var(--line);background:#171b1e;padding:18px;margin-top:24px;border-radius:10px;max-width:620px}
+.quick-card textarea{resize:vertical;min-height:66px;margin:8px 0 14px;display:block}
+.quick-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+.quick-bottom .button{min-height:48px}
+.quick-result{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.quick-result p{font-size:14px;margin:0 0 12px}
+.quick-card .fine{margin:12px 0 0;overflow-wrap:anywhere}
+.hero-actions{flex-wrap:wrap;align-items:center}
+.hero-copy h1{font-size:clamp(37px,5.5vw,76px)}
+@media(max-width:480px){.quick-card{padding:14px}.quick-bottom{grid-template-columns:1fr}.quick-bottom .button{width:100%}.quick-card .button-row{display:flex;flex-wrap:wrap}.quick-card .button-row .button{flex:1 1 auto}}

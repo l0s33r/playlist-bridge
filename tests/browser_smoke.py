@@ -131,6 +131,26 @@ def check_link_import(browser, base):
     expect(page.locator("#yandexLink")).to_have_attribute("href","https://music.yandex.ru/users/example/playlists/123")
     context.close()
 
+def check_quick_start(browser, base):
+    context=browser.new_context(locale="en-US")
+    page=context.new_page()
+    page.goto(base)
+    page.locator("#quickInput").fill("https://open.spotify.com/playlist/1234567890123456789012")
+    page.locator("#quickTarget").select_option("yandex")
+    page.locator("#quickContinue").click()
+    expect(page.locator("#quickNative")).to_have_attribute("href","https://music.yandex.ru/import")
+    expect(page.locator("#quickSource")).to_have_attribute("href","https://open.spotify.com/playlist/1234567890123456789012")
+    expect(page.locator("#linkCredentials")).not_to_have_attribute("open","")
+    page.locator("#quickInput").fill("https://example.com/playlist/evil")
+    page.locator("#quickContinue").click()
+    expect(page.locator("#quickStatus")).to_contain_text("not a supported")
+    expect(page.locator("#quickResult")).to_be_hidden()
+    page.locator("#quickInput").fill("Example artist — Fictional track")
+    page.locator("#quickContinue").click()
+    expect(page.locator("#statTotal")).to_have_text("1")
+    expect(page.locator("#row-0 h5")).to_have_text("Fictional track")
+    context.close()
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(ROOT)))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -142,6 +162,7 @@ def main():
             for width,height in [(1366, 900), (390, 844), (768, 900)]:
                 check_layout(browser, base, width, height)
             check_link_import(browser, base)
+            check_quick_start(browser,base)
             browser.close()
     finally:
         server.shutdown()

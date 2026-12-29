@@ -4,6 +4,12 @@
 
 # Playlist Bridge
 
+## Fast transfer route
+
+Paste a full playlist URL (or artist/title list), choose a destination and press Continue. For a supported link or empty input the app offers the destination’s official import flow without developer setup. The source link is kept local; the official service asks which account/playlist to transfer. Spotify offers mobile import via Tune My Music, Apple Music supports transfers for subscribers in supported regions, and Yandex Music provides its own import page. A pasted track list loads directly into the local workspace. Advanced developer link import remains optional. No claim of one-click cross-service account writes.
+
+Official references: [Spotify](https://support.spotify.com/article/importing-your-playlists-to-spotify/), [Apple](https://support.apple.com/en-gb/118249), [Yandex](https://yandex.ru/support/music/ru/collection/sync-and-transfer).
+
 [Русский README](README.ru.md)
 
 **[Open the free workspace →](https://l0s33r.github.io/playlist-bridge/)**

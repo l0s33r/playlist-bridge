@@ -428,3 +428,60 @@ void (async()=>{
   }catch(e){linkMessage(tr('linkFailed')+' '+String(e?.message??e));}
   finally{$('loadLink').disabled=false;}
 })();
+
+/* Start with the user’s destination, not developer credentials. */
+const quickGuides={
+ spotify:{url:'https://support.spotify.com/article/importing-your-playlists-to-spotify/',guide:'https://support.spotify.com/article/importing-your-playlists-to-spotify/',en:'Spotify mobile: Your Library → Import your music from other apps. Pick the source, sign in there and confirm your selection.',ru:'Spotify на телефоне: Медиатека → Импорт музыки из других приложений. Выберите источник, войдите и подтвердите нужные плейлисты.'},
+ apple:{url:'https://music.apple.com/',guide:'https://support.apple.com/en-gb/118249',en:'Apple Music: sign in, click your profile → Transfer Music, select the supported source. Requires a subscription; unavailable in some regions including Russia.',ru:'Apple Music: войдите, откройте профиль → Transfer Music, выберите поддерживаемый источник. Нужна подписка; в том числе в России перенос недоступен.'},
+ yandex:{url:'https://music.yandex.ru/import',guide:'https://yandex.ru/support/music/ru/collection/sync-and-transfer',en:'Sign in on Yandex Music, select the source service and pick the collection to import. Follow its availability and authorization requirements.',ru:'Войдите в Яндекс Музыку, выберите исходный сервис и коллекцию, затем запустите импорт. Доступность зависит от сервиса.'}
+};
+const qtext={
+ en:{label:'Playlist link or track list',move:'Move to',go:'Continue →',status:'Paste a playlist link or track list. No developer keys required for the guided route.',open:'Open transfer ↗',help:'Official guide ↗',source:'Open source ↗',local:'Use local list',file:'Choose a file',advanced:'Advanced tools ↘',bad:'That link is not a supported full playlist link. Open the playlist in your browser and copy its complete URL, or paste track names.',same:'The playlist is already on your chosen service. Open it there or choose a different destination.',detected:'Source: ',none:'Choose a destination to use its official transfer route.',notice:'Playlist Bridge does not send your link to this service or import automatically. Choose the source and playlist during its authorized transfer.',ready:'Local track list loaded.',invalid:'Could not read the list. Use one Artist — Track per line.'},
+ ru:{label:'Ссылка на плейлист или список треков',move:'Куда перенести',go:'Продолжить →',status:'Вставьте ссылку или список треков. Для переноса через официальный сервис ключи разработчика не нужны.',open:'Открыть перенос ↗',help:'Официальная инструкция ↗',source:'Открыть источник ↗',local:'Список вручную',file:'Выбрать файл',advanced:'Расширенные инструменты ↘',bad:'Нужна полная ссылка на поддерживаемый плейлист. Откройте плейлист в браузере и скопируйте адрес или вставьте названия треков.',same:'Плейлист уже в выбранном сервисе. Откройте его или смените сервис назначения.',detected:'Источник: ',none:'Выберите сервис назначения для официального переноса.',notice:'Playlist Bridge не отправляет ссылку в сервис и не выполняет импорт автоматически. Выберите источник и плейлист в официальном переносе.',ready:'Локальный список загружен.',invalid:'Не удалось прочитать список. Вставьте по одному «Исполнитель — Трек» на строку.'}
+};
+let currentQuick=null;
+function paintQuick(){
+  const t=qtext[lang];
+  document.querySelector('label[for=quickInput]').textContent=t.label;
+  for(const [id,key] of Object.entries({quickTargetLabel:'move',quickContinue:'go',quickNative:'open',quickGuide:'help',quickSource:'source',quickLocal:'local',quickFile:'file',quickAdvanced:'advanced'}))$(id).textContent=t[key];
+  if(!currentQuick){$('quickStatus').textContent=t.status;return;}
+  const {provider,target,error,loaded}=currentQuick;
+  if(error){$('quickStatus').textContent=t[error];return;}
+  if(loaded){$('quickStatus').textContent=t.ready;return;}
+  const same=provider===target;
+  $('quickStatus').textContent=same?t.same:provider?t.detected+SERVICES[provider].name:t.none;
+  $('quickInstructions').textContent=same?'':quickGuides[target][lang]+' '+t.notice;
+  $('quickNative').hidden=same;$('quickGuide').hidden=same;
+}
+function showQuick(){
+  const value=$('quickInput').value.trim(),target=$('quickTarget').value;
+  $('quickResult').hidden=true;$('quickSource').hidden=true;
+  let parsed=null;
+  if(/^https?:\/\//i.test(value)){
+    try{parsed=parsePlaylistLink(value);}catch{currentQuick={error:'bad'};paintQuick();return;}
+  }else if(value){
+    setDirections('other',target);
+    $('sourcePaste').value=value;
+    const ok=importData('source',value,'playlist.txt');
+    currentQuick=ok?{loaded:true}:{error:'invalid'};
+    paintQuick();
+    if(ok)$('reviewPanel').scrollIntoView({block:'start'});
+    return;
+  }
+  currentQuick={provider:parsed?.provider,target};
+  if(parsed){
+    $('playlistLink').value=value;
+    const full=new URL(value); $('quickSource').href=parsed.url||full.origin+full.pathname;$('quickSource').hidden=false;
+    setDirections(parsed.provider,target);
+  }else setDirections(state.source,target);
+  $('quickNative').href=quickGuides[target].url;$('quickGuide').href=quickGuides[target].guide;
+  $('quickResult').hidden=false;paintQuick();
+}
+$('quickContinue').addEventListener('click',showQuick);
+$('quickInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();showQuick();}});
+$('quickInput').addEventListener('input',()=>{currentQuick=null;$('quickResult').hidden=true;paintQuick();});
+$('quickTarget').addEventListener('change',()=>{if(currentQuick)showQuick();});
+$('quickLocal').addEventListener('click',()=>{$('sourcePaste').scrollIntoView({block:'center'});$('sourcePaste').focus({preventScroll:true});});
+$('quickFile').addEventListener('click',()=>{setDirections('other',$('quickTarget').value);$('sourceFile').click();});
+$('lang').addEventListener('click',paintQuick);
+paintQuick();
